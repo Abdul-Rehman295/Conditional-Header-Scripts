@@ -1,31 +1,32 @@
 
 # Conditional Header Scripts
 
-A lightweight WordPress plugin that allows administrators to manage custom header scripts and control where they appear across a website without modifying theme files.
+A lightweight WordPress plugin that allows administrators to manage custom header and footer scripts and control where they appear across a website without modifying theme files.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.3.0-blue)
 ![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-blue)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4)
 ![License](https://img.shields.io/badge/license-GPL--2.0%2B-green)
 
 ## Overview
 
-Conditional Header Scripts provides a centralized interface for managing custom code inside the WordPress `<head>` section.
+Conditional Header Scripts provides a centralized interface for managing custom code in the WordPress `<head>` section or footer.
 
-It is designed for developers, SEO professionals, digital marketers, and website administrators who need precise control over where custom scripts are loaded without editing theme files or installing unnecessarily complex plugins.
+It is designed for developers, SEO professionals, digital marketers, and website administrators who need precise control over where custom scripts load without editing theme files or installing unnecessarily complex plugins.
 
 ## Features
 
-- Add unlimited custom header snippets.
+- Add unlimited custom header and footer snippets.
+- Choose header or footer placement for each snippet.
 - Insert JavaScript, CSS, HTML meta tags, and link tags.
 - Add JSON-LD structured data and schema markup.
 - Manage analytics and third-party tracking scripts.
 - Enable or disable individual snippets.
 - Edit and delete existing snippets.
-- Search and select individual WordPress pages.
-- Apply page-specific inclusion and exclusion rules.
+- Search and select individual WordPress pages and posts.
+- Apply page- and post-specific inclusion and exclusion rules.
 - Lightweight, single-file architecture.
-- Native WordPress admin interface.
+- Custom admin interface with a line-numbered code editor, copy and full-screen tools, and edit and delete popups.
 - No external libraries or dependencies.
 - WordPress capability checks and nonce verification.
 
@@ -36,8 +37,8 @@ The plugin supports three display conditions:
 | Condition | Description |
 | --- | --- |
 | Entire website | Load the snippet across the website. |
-| Only selected pages | Load the snippet exclusively on selected WordPress pages. |
-| Exclude selected pages | Load the snippet across the website except on selected pages. |
+| Only selected pages/posts | Load the snippet exclusively on selected pages and posts. |
+| Entire website except selected pages/posts | Load the snippet across the website except on selected pages and posts. |
 
 Multiple snippets can run independently with different display conditions.
 
@@ -65,7 +66,7 @@ Multiple snippets can run independently with different display conditions.
 4. Upload the folder to `/wp-content/plugins/`.
 5. Navigate to WordPress Dashboard > Plugins.
 6. Activate Conditional Header Scripts.
-7. Open Header Scripts from the WordPress admin sidebar.
+7. Open Header & Footer Scripts from the WordPress admin sidebar.
 
 ### ZIP Installation
 
@@ -77,12 +78,12 @@ Multiple snippets can run independently with different display conditions.
 
 ## How to Use
 
-1. Open Header Scripts in the WordPress dashboard.
-2. Click Add New.
+1. Open Header & Footer Scripts in the WordPress dashboard.
+2. Click Add New Script.
 3. Enter a descriptive script name.
-4. Paste your complete header code.
-5. Select your preferred display condition.
-6. Select the relevant pages if required.
+4. Paste your complete code.
+5. Choose the header or footer, then your display condition.
+6. Select the relevant pages or posts if required.
 7. Check Enable Script.
 8. Click Save Script.
 9. Clear your website cache and verify the output.
@@ -142,7 +143,7 @@ The plugin uses a single-file architecture containing PHP, internal CSS, and van
 - WordPress Plugin API
 - WordPress Options API
 - WordPress Admin Menu API
-- WordPress `wp_head` action hook
+- WordPress `wp_head` and `wp_footer` action hooks
 - Native WordPress conditional tags
 - Vanilla JavaScript
 - Internal CSS
@@ -164,7 +165,7 @@ The plugin implements the following security mechanisms:
 - Escaped administrative interface output.
 - Safe administrative redirects.
 
-Custom header snippets are intentionally rendered without sanitization to preserve their functionality.
+Custom snippets are intentionally rendered without sanitization to preserve their functionality.
 
 Only trusted users should be granted permission to manage snippets. Never insert untrusted JavaScript or HTML.
 
@@ -190,18 +191,24 @@ Website performance may depend on the custom scripts added through the plugin.
 | Database | WordPress-compatible |
 | Dependencies | None |
 
-The active theme must support the standard WordPress `wp_head()` hook.
+The active theme must support the standard WordPress `wp_head()` and `wp_footer()` hooks.
 
 ## Current Limitations
 
-- Conditional selection currently supports WordPress Pages.
-- Individual posts, custom post types, and taxonomy-specific rules are not supported.
-- Scripts are injected into the head section only.
+- Conditional selection supports WordPress pages and posts.
+- Custom post types and taxonomy-specific rules are not supported.
 - PHP snippets are not executed.
 - Saved snippets remain in the database unless explicitly deleted.
 - Page caching may require a cache purge after changes.
 
 ## Changelog
+
+### Version 1.3.0
+
+- Header or footer placement for each snippet.
+- Inclusion and exclusion rules for posts as well as pages.
+- Redesigned admin screen with code editor, edit popup and delete confirmation.
+- Existing snippets saved by 1.0.0 keep working and load in the header.
 
 ### Version 1.0.0
 

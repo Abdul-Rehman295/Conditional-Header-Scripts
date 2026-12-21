@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Conditional Header Scripts
- * Description: Manage custom header and footer snippets with per-page and per-post inclusion and exclusion rules.
+ * Plugin Name: Conditional Header & Footer Scripts
+ * Description: Add scripts, styles, meta tags and JSON-LD to the header or footer, on the whole site or on chosen pages and posts.
  * Version: 1.3.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
